@@ -1,0 +1,150 @@
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { MarqueeBanner } from './components/MarqueeBanner';
+import { AboutEducation, type AboutTab } from './components/AboutEducation';
+import { Services } from './components/Services';
+import { Projects } from './components/Projects';
+import { ContactFooter } from './components/ContactFooter';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SECTION_IDS = ['home', 'about', 'education', 'services', 'projects', 'contact'];
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [aboutTab, setAboutTab] = useState<AboutTab>('education');
+  const [contactService, setContactService] = useState<string>('Brand Identity');
+
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let lenis: Lenis | null = null;
+    let tickerCallback: ((time: number) => void) | null = null;
+
+    if (!prefersReduced) {
+      lenis = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+      });
+      lenisRef.current = lenis;
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      tickerCallback = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const ctx = gsap.context(() => {
+      if (!prefersReduced) {
+        // Hero entrance choreography
+        gsap.from('.hero-stagger', {
+          y: 22,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        gsap.from('.hero-portrait', {
+          y: 28,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.85,
+          delay: 0.15,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        // Scroll reveal animations across sections
+        const revealEls = gsap.utils.toArray<HTMLElement>('.reveal-up');
+        revealEls.forEach((el) => {
+          gsap.from(el, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true,
+            },
+          });
+        });
+      }
+
+      // Active section scroll-spy synced with ScrollTrigger
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 42%',
+          end: 'bottom 42%',
+          onEnter: () => setActiveSection(id),
+          onEnterBack: () => setActiveSection(id),
+        });
+      });
+    }, rootRef);
+
+    return () => {
+      ctx.revert();
+      if (tickerCallback) {
+        gsap.ticker.remove(tickerCallback);
+      }
+      lenis?.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const handleNavigate = (href: string) => {
+    const id = href.replace('#', '');
+    setActiveSection(id);
+    if (id === 'education') {
+      setAboutTab('education');
+    }
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: -72, duration: 1.05 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleSelectServiceForContact = (serviceLabel: string) => {
+    setContactService(serviceLabel);
+    handleNavigate('#contact');
+  };
+
+  return (
+    <div ref={rootRef} className="min-h-screen bg-white text-[#0A0A0A]">
+      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      <main>
+        <Hero onNavigate={handleNavigate} />
+        <MarqueeBanner />
+        <AboutEducation activeTab={aboutTab} onTabChange={setAboutTab} />
+        <Services />
+        <Projects onSelectServiceForContact={handleSelectServiceForContact} />
+      </main>
+      <ContactFooter
+        preselectedService={contactService}
+        onNavigate={handleNavigate}
+      />
+    </div>
+  );
+}

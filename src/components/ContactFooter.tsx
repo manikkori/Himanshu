@@ -11,11 +11,11 @@ interface ContactFooterProps {
 }
 
 const SERVICE_OPTIONS = [
-  'Brand Identity',
-  'Packaging Design',
-  'Editorial Print',
-  'Visual Identity',
-  'Other',
+  'Commercial Poster',
+  'Photo Manipulation',
+  'Food / Social Ad',
+  'Travel / Print Flyer',
+  'Figma / Canva Kit',
 ];
 
 export function ContactFooter({
@@ -24,7 +24,7 @@ export function ContactFooter({
 }: ContactFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [service, setService] = useState('Brand Identity');
+  const [service, setService] = useState('Commercial Poster');
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -181,7 +181,7 @@ export function ContactFooter({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-[#121212] border border-white/15 p-6 sm:p-8 shadow-[6px_6px_0_#00E08A]"
+              className="bg-[#121212] border border-white/15 rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0_#00E08A]"
             >
               <div className="flex items-center justify-between gap-4 mb-6">
                 <h3 className="text-lg sm:text-xl font-bold text-white">

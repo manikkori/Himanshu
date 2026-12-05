@@ -25,6 +25,12 @@
   }
 }
 
+/* Contemporary studio dot-grid canvas */
+.bg-artboard {
+  background-image: radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 /* Signature offset button transition */
 .offset-btn {
   box-shadow: 4px 4px 0px #00e08a;
@@ -68,7 +74,22 @@
   animation: slow-spin 16s linear infinite;
 }
 
-/* Hide scrollbars inside horizontal project track while preserving scroll */
+/* Smooth slide progress sweep for Hero interactive showcase */
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slide-progress 3.8s linear forwards;
+}
+
+/* Hide scrollbars inside horizontal track while preserving scroll */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -78,7 +99,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-slide-progress {
     animation: none;
   }
 }

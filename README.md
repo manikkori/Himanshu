@@ -1,14 +1,14 @@
 # Himanshu — Graphic Designer Portfolio
 
-A modern graphic & visual designer portfolio built with **React + Vite + TypeScript + Tailwind CSS**, featuring **GSAP ScrollTrigger** animations, **Lenis** smooth scrolling, interactive **Three.js** accents, and production-ready **Vercel** deployment configuration.
+A contemporary graphic & visual designer portfolio built with **React + Vite + TypeScript + Tailwind CSS**, featuring **GSAP ScrollTrigger** animations, **Lenis** smooth scrolling, interactive **Three.js** accents, an auto-cycling **Hero Project Deck**, and **Vercel** deployment readiness.
 
-## Sections
-- **Landing / Hero**: Signature Figma selection badge, bold editorial typography, offset CTA button (`Get In Touch`), CV download (`public/Himanshu-Graphic-Designer-CV.pdf`), social links, and layered designer portrait with rotating scroll stamp.
-- **Tilted Diagonal Marquee**: Dual-layer black & mint-green (`#00E08A`) ribbon powered by GSAP.
-- **About & Education (`• Education | Skills | Work Experience`)**: Interactive tab switcher highlighting academic degrees, certifications, design tools, and studio experience.
-- **Services**: Bordered capability rows with GSAP cursor/hover floating image previews.
-- **Latest Projects**: Filterable horizontal showcase with floating navigation controls and interactive case-study modal.
-- **Contact & Footer**: Dark high-contrast CTA banner with interactive Three.js background accent, copyable Figma-boxed email badge, validated contact form wired to `/api/contact`, and copyright footer.
+## Highlights
+- **Modern Floating Pill Navbar**: Live studio availability badge, scroll-spy active indicators, and quick Hire Me action.
+- **Interactive Hero Project Showcase**: Replaces static portrait imagery with an auto-cycling, cursor-tilted showcase of Himanshu's real commercial poster & photo manipulation works (click any slide to inspect its case study).
+- **Software & Skills Bento**: Dedicated showcase for **Adobe Photoshop (`Ps`)**, **Adobe Illustrator (`Ai`)**, **Figma (`Fg`)**, and **Canva Pro (`Cv`)**, alongside Education and Work Experience tabs.
+- **Services with GSAP Hover Previews**: Real project previews tracking pointer motion across capabilities.
+- **10 Real Portfolio Works**: Filterable showcase (`Product & Tech`, `Food & Lifestyle`, `Travel & Fashion`) with a split-view Case Study modal.
+- **Contact Form & Vercel Serverless Function**: Ready for `POST /api/contact` (`api/contact.ts`) with optional Resend or webhook forwarding.
 
 ## Local Development
 ```bash
@@ -22,24 +22,6 @@ npm run build
 npm run preview
 ```
 
-## Deploying to Vercel
-This repository is preconfigured for Vercel (`vercel.json`, `api/contact.ts`, `vite.config.ts`):
-
-1. **Via Vercel CLI**:
-   ```bash
-   npm i -g vercel
-   vercel
-   ```
-   Follow the prompts; Vercel detects Vite automatically via `vercel.json`.
-
-2. **Via GitHub + Vercel Dashboard**:
-   - Push this folder to a GitHub repository.
-   - Import the project in [vercel.com/new](https://vercel.com/new).
-   - Build Command: `npm run build` | Output Directory: `dist`.
-
-3. **Optional Contact Email Delivery (Environment Variables)**:
-   Add these variables in **Vercel Project Settings -> Environment Variables**:
-   - `RESEND_API_KEY`: Your Resend API key to forward contact submissions straight to email.
-   - `CONTACT_TO_EMAIL`: Recipient inbox (defaults to `himanshu.design@gmail.com`).
-   - `CONTACT_WEBHOOK_URL`: Optional Slack/Discord webhook URL.
-   - `VITE_CONTACT_ENDPOINT`: Optional external form endpoint (e.g., Formspree/Web3Forms) if you prefer a third-party form handler instead of `/api/contact`.
+## Vercel Deployment
+1. Push to GitHub and import in [vercel.com/new](https://vercel.com/new), or run `vercel` from the CLI (`vercel.json` handles build output `dist/`, immutable asset caching, and SPA rewrites while keeping `/api/*` active).
+2. Configure optional environment variables in **Vercel Project Settings -> Environment Variables** (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_WEBHOOK_URL`, or `VITE_CONTACT_ENDPOINT`).

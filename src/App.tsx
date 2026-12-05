@@ -8,7 +8,9 @@ import { MarqueeBanner } from './components/MarqueeBanner';
 import { AboutEducation, type AboutTab } from './components/AboutEducation';
 import { Services } from './components/Services';
 import { Projects } from './components/Projects';
+import { ProjectModal } from './components/ProjectModal';
 import { ContactFooter } from './components/ContactFooter';
+import type { ProjectItem } from './data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +19,8 @@ const SECTION_IDS = ['home', 'about', 'education', 'services', 'projects', 'cont
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [aboutTab, setAboutTab] = useState<AboutTab>('education');
-  const [contactService, setContactService] = useState<string>('Brand Identity');
+  const [contactService, setContactService] = useState<string>('Commercial Poster');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
@@ -48,7 +51,6 @@ export default function App() {
 
     const ctx = gsap.context(() => {
       if (!prefersReduced) {
-        // Hero entrance choreography
         gsap.from('.hero-stagger', {
           y: 22,
           opacity: 0,
@@ -68,7 +70,6 @@ export default function App() {
           clearProps: 'transform,opacity',
         });
 
-        // Scroll reveal animations across sections
         const revealEls = gsap.utils.toArray<HTMLElement>('.reveal-up');
         revealEls.forEach((el) => {
           gsap.from(el, {
@@ -86,7 +87,6 @@ export default function App() {
         });
       }
 
-      // Active section scroll-spy synced with ScrollTrigger
       SECTION_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -120,7 +120,7 @@ export default function App() {
     if (!el) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -72, duration: 1.05 });
+      lenisRef.current.scrollTo(el, { offset: -78, duration: 1.05 });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -131,19 +131,40 @@ export default function App() {
     handleNavigate('#contact');
   };
 
+  const handleRequestSimilar = (project: ProjectItem) => {
+    setSelectedProject(null);
+    const serviceMap: Record<ProjectItem['category'], string> = {
+      'Product & Tech': 'Commercial Poster',
+      'Food & Lifestyle': 'Food / Social Ad',
+      'Travel & Fashion': 'Travel / Print Flyer',
+    };
+    handleSelectServiceForContact(serviceMap[project.category]);
+  };
+
   return (
     <div ref={rootRef} className="min-h-screen bg-white text-[#0A0A0A]">
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
       <main>
-        <Hero onNavigate={handleNavigate} />
+        <Hero
+          onNavigate={handleNavigate}
+          onInspectProject={setSelectedProject}
+        />
         <MarqueeBanner />
         <AboutEducation activeTab={aboutTab} onTabChange={setAboutTab} />
         <Services />
-        <Projects onSelectServiceForContact={handleSelectServiceForContact} />
+        <Projects
+          onInspectProject={setSelectedProject}
+          onSelectServiceForContact={handleSelectServiceForContact}
+        />
       </main>
       <ContactFooter
         preselectedService={contactService}
         onNavigate={handleNavigate}
+      />
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onRequestSimilar={handleRequestSimilar}
       />
     </div>
   );

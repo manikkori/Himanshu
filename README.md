@@ -11,7 +11,7 @@ A contemporary dark editorial graphic designer portfolio built with **React + Vi
 - **Contact & Footer**: Seamless Experience CTA centerpiece, copyable direct email, **Web3Forms**-integrated contact form, hover-highlighted `himanshu` wordmark, and copyright bar.
 
 ## Web3Forms Setup (Free Email Delivery)
-1. Visit [web3forms.com](https://web3forms.com/), enter `himanshu.design@gmail.com`, and click **Create Access Key**.
+1. Visit [web3forms.com](https://web3forms.com/), enter `himanshukori608@gmail.com`, and click **Create Access Key**.
 2. Copy the Access Key sent to your email.
 3. For local testing, create `.env.local` in the project root:
    ```env

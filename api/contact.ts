@@ -33,7 +33,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     const resendKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL || 'himanshu.design@gmail.com';
+    const toEmail = process.env.CONTACT_TO_EMAIL || 'himanshukori608@gmail.com';
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
 
     if (resendKey) {

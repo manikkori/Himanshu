@@ -59,7 +59,7 @@ export const PROFILE = {
   email: 'himanshu.design@gmail.com',
   handleBadge: 'himanshu.design@gmail.com',
   availabilityBadge: 'Available for Freelance & Studio Roles',
-  location: 'India',
+  location: 'Hapur, UP, India',
   cvFile: '/Himanshu-Graphic-Designer-CV.pdf',
   socials: [
     { label: 'Projects', href: '#projects', type: 'globe' as const },

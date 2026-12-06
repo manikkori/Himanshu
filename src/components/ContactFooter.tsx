@@ -9,7 +9,7 @@ import {
   Mail,
   MapPin,
 } from 'lucide-react';
-import { PROFILE, PROJECTS_LIST } from '../data/portfolioData';
+import { FOOTER_SHOWCASE_STRIP, PROFILE } from '../data/portfolioData';
 
 interface ContactFooterProps {
   preselectedService?: string;
@@ -32,6 +32,7 @@ export function ContactFooter({
   const [email, setEmail] = useState('');
   const [service, setService] = useState('Commercial Poster');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState('');
   const [copied, setCopied] = useState(false);
 
   const [status, setStatus] = useState<
@@ -66,6 +67,58 @@ export function ContactFooter({
     setStatus('submitting');
     setFeedback('');
 
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+
+    if (web3FormsKey) {
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            name: name.trim(),
+            email: email.trim(),
+            subject: `[Portfolio] ${service} inquiry from ${name.trim()}`,
+            from_name: 'Himanshu Portfolio',
+            service,
+            message: message.trim(),
+            botcheck,
+          }),
+        });
+
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean;
+          message?: string;
+        };
+
+        if (res.ok && data.success) {
+          setStatus('success');
+          setFeedback(
+            'Thanks! Your inquiry was sent via Web3Forms. Himanshu will reply within 24 hours.'
+          );
+          setName('');
+          setEmail('');
+          setMessage('');
+          return;
+        }
+
+        setStatus('error');
+        setFeedback(
+          data.message || 'Unable to submit via Web3Forms. Please check your key.'
+        );
+        return;
+      } catch {
+        setStatus('error');
+        setFeedback(
+          `Network error submitting form. You can also email ${PROFILE.email}.`
+        );
+        return;
+      }
+    }
+
     const endpoint =
       import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || '/api/contact';
 
@@ -99,7 +152,7 @@ export function ContactFooter({
       if (response.status === 404 && endpoint === '/api/contact') {
         setStatus('success');
         setFeedback(
-          `Message validated! In local static preview /api/contact is inactive, whereas on Vercel it invokes api/contact.ts. Direct email: ${PROFILE.email}`
+          `Form validated! Add VITE_WEB3FORMS_ACCESS_KEY in .env / Vercel Settings to receive live submissions in your inbox (or email ${PROFILE.email}).`
         );
         setName('');
         setEmail('');
@@ -122,15 +175,14 @@ export function ContactFooter({
 
   return (
     <footer className="relative overflow-hidden bg-[#121212] text-[#F5F5F5]">
-      {/* Visual CTA Centerpiece matching Dribbble "Seamless Experience" */}
+      {/* Visual CTA Centerpiece using 4 distinct non-Hero works */}
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8 pt-16 md:pt-24">
         <div className="reveal-up relative overflow-hidden border border-white/12 bg-[#171717] py-14 sm:py-20 px-6 text-center">
-          {/* Subtle Tinted Strip of Real Works behind Typography */}
           <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-4 gap-2 opacity-20 pointer-events-none"
           >
-            {PROJECTS_LIST.slice(0, 4).map((p) => (
+            {FOOTER_SHOWCASE_STRIP.map((p) => (
               <img
                 key={p.id}
                 src={p.image}
@@ -166,13 +218,13 @@ export function ContactFooter({
         </div>
       </div>
 
-      {/* Main Contact Split & Validated Form matching Dribbble ref_part_5 */}
+      {/* Main Contact Split & Web3Forms-Ready Form */}
       <div
         id="contact"
         className="relative max-w-[1220px] mx-auto px-5 sm:px-8 pt-16 pb-16 md:pt-24 md:pb-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
-          {/* Left Statement + Contact Details + Socials */}
+          {/* Left Statement */}
           <div className="lg:col-span-5 space-y-7 reveal-up">
             <h2 className="font-extended text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.22] text-[#F5F5F5]">
               Let&apos;s create something unforgettable together.
@@ -183,7 +235,6 @@ export function ContactFooter({
               visuals, or Figma/Canva templates? Send a brief below.
             </p>
 
-            {/* Copyable Email + Location */}
             <div className="space-y-3 pt-2">
               <button
                 type="button"
@@ -205,11 +256,12 @@ export function ContactFooter({
 
               <div className="flex items-center gap-2 text-xs text-[#9CA3AF] pl-1">
                 <MapPin className="w-3.5 h-3.5 text-[#B886FF]" />
-                <span>{PROFILE.location} • {PROFILE.availabilityBadge}</span>
+                <span>
+                  {PROFILE.location} • {PROFILE.availabilityBadge}
+                </span>
               </div>
             </div>
 
-            {/* Social Row */}
             <div className="flex items-center gap-3 pt-2">
               {[
                 { label: 'Projects', href: '#projects', icon: Globe, internal: true },
@@ -241,13 +293,24 @@ export function ContactFooter({
             </div>
           </div>
 
-          {/* Right Validated Contact Form */}
+          {/* Right Form */}
           <div className="lg:col-span-7 reveal-up" id="contact-form">
             <form
               onSubmit={handleSubmit}
               noValidate
               className="bg-[#171717] border border-white/12 p-6 sm:p-8"
             >
+              {/* Web3Forms anti-spam honeypot */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={Boolean(botcheck)}
+                onChange={(e) => setBotcheck(e.target.checked ? '1' : '')}
+                className="hidden"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
+
               <div className="flex items-center justify-between gap-4 mb-6">
                 <h3 className="text-base sm:text-lg font-semibold text-[#F5F5F5]">
                   Project Brief
@@ -367,7 +430,7 @@ export function ContactFooter({
                 </button>
 
                 <span className="text-[11px] text-[#6B7280]">
-                  Vercel Serverless API Ready
+                  Web3Forms &amp; Vercel Ready
                 </span>
               </div>
             </form>

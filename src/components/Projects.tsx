@@ -1,6 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { PROJECTS_LIST, type ProjectItem } from '../data/portfolioData';
+import { useMemo, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  OUR_WORK_SPOTLIGHT,
+  PROJECTS_LIST,
+  type ProjectItem,
+} from '../data/portfolioData';
 
 interface ProjectsProps {
   onInspectProject: (project: ProjectItem) => void;
@@ -12,11 +16,11 @@ export function Projects({
   onSelectServiceForContact,
 }: ProjectsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [spotlightId, setSpotlightId] = useState<string>(PROJECTS_LIST[0].id);
-  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [spotlightId, setSpotlightId] = useState<string>(OUR_WORK_SPOTLIGHT[0].id);
 
   const spotlightProject =
-    PROJECTS_LIST.find((p) => p.id === spotlightId) ?? PROJECTS_LIST[0];
+    OUR_WORK_SPOTLIGHT.find((p) => p.id === spotlightId) ?? OUR_WORK_SPOTLIGHT[0];
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(PROJECTS_LIST.map((p) => p.category)));
@@ -28,15 +32,11 @@ export function Projects({
     return PROJECTS_LIST.filter((p) => p.category === selectedCategory);
   }, [selectedCategory]);
 
-  const scrollTrack = (direction: 'prev' | 'next') => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(el.clientWidth * 0.72, 320);
-    el.scrollBy({
-      left: direction === 'next' ? step : -step,
-      behavior: 'smooth',
-    });
-  };
+  // Display 6 distinct cards initially (or all matching cards when filtered / expanded)
+  const visibleProjects = useMemo(() => {
+    if (selectedCategory !== 'All' || showAll) return filteredProjects;
+    return filteredProjects.slice(0, 6);
+  }, [filteredProjects, selectedCategory, showAll]);
 
   return (
     <section
@@ -44,12 +44,17 @@ export function Projects({
       className="relative overflow-hidden bg-[#121212] py-16 md:py-24 border-b border-white/[0.06]"
     >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8">
-        {/* Top Asymmetric Spotlight Block matching Dribbble "Our Work" */}
+        {/* Top Asymmetric Spotlight Block matching Dribbble "Our Work" (4 unique works!) */}
         <div className="reveal-up">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-extended text-2xl sm:text-4xl text-[#F5F5F5] tracking-tight">
-              Our Work
-            </h2>
+            <div>
+              <h2 className="font-extended text-2xl sm:text-4xl text-[#F5F5F5] tracking-tight">
+                Our Work
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-[#9CA3AF]">
+                {PROJECTS_LIST.length} original posters, product manipulations &amp; brand campaigns
+              </p>
+            </div>
             <button
               type="button"
               onClick={() => onSelectServiceForContact('Commercial Poster')}
@@ -61,7 +66,6 @@ export function Projects({
           </div>
 
           <div className="relative mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            {/* Ghost Outlined Watermark on Right */}
             <div
               aria-hidden="true"
               className="text-ghost font-extended text-[3.5rem] sm:text-[5rem] leading-none hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 z-0"
@@ -95,7 +99,7 @@ export function Projects({
               </div>
             </div>
 
-            {/* Middle Caption + Arrow matching "Each Shot Tells a Story ↗" */}
+            {/* Middle Caption */}
             <div className="lg:col-span-3 flex flex-col justify-end space-y-3 pb-2 relative z-10">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-[#B886FF]">
                 {spotlightProject.category}
@@ -116,9 +120,9 @@ export function Projects({
               </button>
             </div>
 
-            {/* Top-Right Compact Thumbnail Switchers */}
-            <div className="lg:col-span-4 lg:self-start grid grid-cols-3 lg:grid-cols-2 gap-3 relative z-10">
-              {PROJECTS_LIST.slice(0, 4).map((item) => {
+            {/* Top-Right Compact Thumbnail Switchers (distinct from Hero!) */}
+            <div className="lg:col-span-4 lg:self-start grid grid-cols-2 gap-3 relative z-10">
+              {OUR_WORK_SPOTLIGHT.map((item) => {
                 const isSelected = item.id === spotlightProject.id;
                 return (
                   <button
@@ -150,7 +154,7 @@ export function Projects({
           </div>
         </div>
 
-        {/* Full 10-Work Interactive Gallery with Filters */}
+        {/* Full 13-Work Filterable Grid Gallery */}
         <div className="mt-16 pt-12 border-t border-white/10">
           <div className="reveal-up flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -160,7 +164,10 @@ export function Projects({
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => setSelectedCategory(cat)}
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setShowAll(false);
+                    }}
                     className={`px-4 py-1.5 rounded-full text-xs sm:text-sm border transition-all duration-200 cursor-pointer ${
                       isActive
                         ? 'bg-[#B886FF] text-[#111111] border-[#B886FF] font-semibold'
@@ -173,38 +180,14 @@ export function Projects({
               })}
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-[#9CA3AF]">
-                {filteredProjects.length}{' '}
-                {filteredProjects.length === 1 ? 'Project' : 'Projects'}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('prev')}
-                  aria-label="Scroll to previous projects"
-                  className="w-9 h-9 rounded-full border border-white/15 bg-[#171717] text-[#F5F5F5] hover:border-[#B886FF] hover:text-[#B886FF] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('next')}
-                  aria-label="Scroll to next projects"
-                  className="w-9 h-9 rounded-full border border-white/15 bg-[#171717] text-[#F5F5F5] hover:border-[#B886FF] hover:text-[#B886FF] flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+            <span className="text-xs text-[#9CA3AF]">
+              Showing {visibleProjects.length} of {filteredProjects.length}{' '}
+              {filteredProjects.length === 1 ? 'Project' : 'Projects'}
+            </span>
           </div>
 
-          {/* Horizontal Poster Track */}
-          <div
-            ref={trackRef}
-            className="mt-8 flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4"
-          >
-            {filteredProjects.map((project) => (
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleProjects.map((project) => (
               <article
                 key={project.id}
                 onClick={() => onInspectProject(project)}
@@ -217,7 +200,7 @@ export function Projects({
                 tabIndex={0}
                 role="button"
                 aria-label={`Inspect project: ${project.title}`}
-                className="reveal-up group shrink-0 w-[80%] sm:w-[46%] lg:w-[calc(33.333%-14px)] snap-start cursor-pointer text-left outline-none"
+                className="group cursor-pointer text-left outline-none"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#171717] border border-white/12 group-hover:border-[#B886FF] transition-colors">
                   <img
@@ -254,6 +237,20 @@ export function Projects({
               </article>
             ))}
           </div>
+
+          {selectedCategory === 'All' && filteredProjects.length > 6 && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="px-7 py-2.5 rounded-full border border-white/20 bg-[#171717] text-xs sm:text-sm font-medium text-[#F5F5F5] hover:border-[#B886FF] hover:text-[#B886FF] transition-colors cursor-pointer"
+              >
+                {showAll
+                  ? 'Show Less'
+                  : `View All ${filteredProjects.length} Projects`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

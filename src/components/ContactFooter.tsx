@@ -3,11 +3,13 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  FileText,
   Globe,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
+  Phone,
 } from 'lucide-react';
 import { FOOTER_SHOWCASE_STRIP, PROFILE } from '../data/portfolioData';
 
@@ -258,30 +260,39 @@ export function ContactFooter({
                 </span>
               </button>
 
-              <div className="flex items-center gap-2 text-xs text-[#9CA3AF] pl-1">
-                <MapPin className="w-3.5 h-3.5 text-[#B886FF]" />
-                <span>
-                  {PROFILE.location} • {PROFILE.availabilityBadge}
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#9CA3AF] pl-1">
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-1.5 hover:text-[#F5F5F5] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#B886FF]" />
+                  <span>{PROFILE.phone}</span>
+                </a>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#B886FF]" />
+                  <span>{PROFILE.location}</span>
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
-              {[
-                { label: 'Projects', href: '#projects', icon: Globe, internal: true },
-                { label: 'Instagram', href: 'https://instagram.com', icon: Instagram, internal: false },
-                { label: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin, internal: false },
-              ].map((item) => {
-                const Icon = item.icon;
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              {PROFILE.socials.map((item) => {
+                const isInternal = item.href.startsWith('#');
+                const Icon =
+                  item.type === 'globe'
+                    ? Globe
+                    : item.type === 'instagram'
+                    ? Instagram
+                    : Linkedin;
                 return (
                   <a
                     key={item.label}
                     href={item.href}
-                    target={item.internal ? undefined : '_blank'}
-                    rel={item.internal ? undefined : 'noreferrer'}
+                    target={isInternal ? undefined : '_blank'}
+                    rel={isInternal ? undefined : 'noreferrer'}
                     aria-label={item.label}
                     onClick={
-                      item.internal
+                      isInternal
                         ? (e) => {
                             e.preventDefault();
                             onNavigate(item.href);
@@ -294,6 +305,16 @@ export function ContactFooter({
                   </a>
                 );
               })}
+
+              <a
+                href={PROFILE.resumeFile}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 bg-[#171717] text-xs font-medium text-[#F5F5F5] hover:border-[#B886FF] hover:text-[#B886FF] transition-colors ml-1"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#B886FF]" />
+                <span>View Resume</span>
+              </a>
             </div>
           </div>
 

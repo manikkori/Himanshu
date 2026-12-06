@@ -3,7 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Download,
+  FileText,
   Globe,
   Instagram,
   Linkedin,
@@ -129,15 +129,17 @@ export function Hero({ onNavigate, onInspectProject }: HeroProps) {
               ))}
             </div>
 
-            {/* CV & Social Actions */}
+            {/* Resume & Social Actions */}
             <div className="hero-stagger pt-1 flex flex-wrap items-center gap-5">
               <a
-                href={PROFILE.cvFile}
-                download="Himanshu-Graphic-Designer-CV.pdf"
-                className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#F5F5F5] hover:text-[#B886FF] transition-colors border-b border-white/25 pb-0.5"
+                href={PROFILE.resumeFile}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#F5F5F5] hover:text-[#B886FF] transition-colors border-b border-white/25 hover:border-[#B886FF] pb-0.5"
               >
-                <span>Download CV</span>
-                <Download className="w-3.5 h-3.5 transition-transform group-hover:translate-y-0.5" />
+                <FileText className="w-3.5 h-3.5 text-[#B886FF]" />
+                <span>View Resume</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <div className="flex items-center gap-2">

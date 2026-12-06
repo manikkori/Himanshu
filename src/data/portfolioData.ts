@@ -8,6 +8,12 @@ export interface EducationItem {
   coursework: string[];
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+}
+
 export interface CreativeTool {
   code: string;
   name: string;
@@ -51,20 +57,29 @@ export interface ProjectItem {
 
 export const PROFILE = {
   brandName: 'Himanshu',
-  fullName: 'Himanshu',
+  fullName: 'Himanshu Kori',
   greetingBadge: "Hi everyone 👋, I'm Himanshu",
   headlineLine1: 'Graphic Designer',
   headlineLine2: 'Crafting Bold Visuals',
   bio: 'I design high-converting commercial posters, photo manipulations, social media ad creatives, and clean UI layouts using Adobe Photoshop, Illustrator, Figma, and Canva.',
   email: 'himanshukori608@gmail.com',
   handleBadge: 'himanshukori608@gmail.com',
+  phone: '+91 9286190776',
   availabilityBadge: 'Available for Freelance & Studio Roles',
-  location: 'Hapur, UP, India',
-  cvFile: '/Himanshu-Graphic-Designer-CV.pdf',
+  location: 'Hapur, Uttar Pradesh, India',
+  resumeFile: '/Himanshu-Kori-Resume.pdf',
   socials: [
     { label: 'Projects', href: '#projects', type: 'globe' as const },
-    { label: 'Instagram', href: 'https://instagram.com', type: 'instagram' as const },
-    { label: 'LinkedIn', href: 'https://linkedin.com', type: 'linkedin' as const },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/himanshu_k0ri/',
+      type: 'instagram' as const,
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/himanshu-kori-076423312/',
+      type: 'linkedin' as const,
+    },
   ],
 };
 
@@ -127,52 +142,71 @@ export const EDUCATION_LIST: EducationItem[] = [
   {
     id: 'bca',
     degree: 'BCA — Bachelor of Computer Applications',
-    institution: 'JMS Group of Institutions',
-    period: 'Graduation',
+    institution: 'JMS Group of Institutions (CCSU)',
+    period: '2023 — 2026',
     location: 'Hapur, Uttar Pradesh',
     highlight:
-      'Built strong foundations in software tools, digital media workflows, UI principles, and visual problem solving alongside hands-on graphic design practice.',
-    coursework: ['Computer Applications', 'Web & UI Design', 'Digital Graphics', 'Multimedia'],
+      'Chaudhary Charan Singh University • Building strong technical and digital design foundations.',
+    coursework: [
+      'Web Technologies',
+      'Data Structures',
+      'Algorithms',
+      'Database Management',
+      'Software Engineering',
+    ],
   },
   {
     id: 'class-12',
-    degree: 'Class XII (12th) — Intermediate',
+    degree: 'Intermediate (12th — PCM)',
     institution: 'SSV Inter College',
-    period: 'Senior Secondary',
-    location: 'Hapur, Uttar Pradesh',
+    period: '2021',
+    location: 'Hapur, Prayagraj UP Board',
     highlight:
-      'Completed senior secondary education while developing a keen eye for visual composition, layout balance, and creative design tools.',
-    coursework: ['Intermediate Studies', 'Visual Presentation', 'Analytical Thinking'],
+      'Completed senior secondary education (PCM) while building creative layout and visual composition skills.',
+    coursework: ['Physics & Math', 'Visual Composition', 'Analytical Thinking'],
   },
   {
     id: 'class-10',
-    degree: 'Class X (10th) — High School',
+    degree: 'High School (10th)',
     institution: 'SSV Inter College',
-    period: 'Secondary School',
-    location: 'Hapur, Uttar Pradesh',
+    period: '2018',
+    location: 'Hapur, Prayagraj UP Board',
     highlight:
-      'Completed foundational schooling with strong interest in sketching, visual arts, and digital creativity.',
-    coursework: ['High School Foundation', 'Fine Arts & Composition', 'Computer Basics'],
+      'Completed foundational schooling with active interest in art, sketching, and digital design.',
+    coursework: ['High School Foundation', 'Fine Arts & Sketching', 'Computer Basics'],
+  },
+];
+
+export const CERTIFICATIONS_LIST: CertificationItem[] = [
+  {
+    id: 'deloitte',
+    title: 'Technology Job Simulation',
+    issuer: 'Deloitte',
+  },
+  {
+    id: 'freecodecamp',
+    title: 'Responsive Web Design',
+    issuer: 'freeCodeCamp',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'Commercial & Ad Design',
+    category: 'Design, Video & Ad Craft',
     items: [
-      { name: 'Product Launch Key Visuals', level: '96%' },
+      { name: 'Product Launch Key Visuals (Ps)', level: '96%' },
       { name: 'Photo Manipulation & Retouch', level: '95%' },
-      { name: 'Food & Beverage Posters', level: '94%' },
-      { name: 'Social Media Ad Creatives', level: '96%' },
+      { name: 'Canva & Vector Marks (Ai)', level: '94%' },
+      { name: 'Video Editing (Premiere Pro)', level: '85%' },
     ],
   },
   {
-    category: 'Brand & Print Craft',
+    category: 'Technical & Web Foundations',
     items: [
-      { name: 'Logo & Vector Marks (Ai)', level: '92%' },
-      { name: 'Travel & Event Flyers', level: '94%' },
-      { name: 'Editorial & Fashion Layouts', level: '90%' },
-      { name: 'Print-Ready CMYK Prepress', level: '88%' },
+      { name: 'HTML, CSS & JavaScript', level: '88%' },
+      { name: 'Figma UI & Responsive Grids', level: '90%' },
+      { name: 'C / C++ & Problem Solving', level: '82%' },
+      { name: 'MySQL, MongoDB & Git / VS Code', level: '84%' },
     ],
   },
 ];

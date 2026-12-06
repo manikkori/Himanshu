@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { Award, GraduationCap, Layers } from 'lucide-react';
 import {
   ABOUT_BIO,
+  CERTIFICATIONS_LIST,
   CREATIVE_TOOLS,
   EDUCATION_LIST,
   SKILL_GROUPS,
@@ -200,49 +201,70 @@ export function AboutEducation({ activeTab, onTabChange }: AboutEducationProps) 
 
           <div ref={panelRef} role="tabpanel" className="mt-8">
             {activeTab === 'education' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {EDUCATION_LIST.map((item, idx) => (
-                  <article
-                    key={item.id}
-                    className="group bg-[#171717] border border-white/12 hover:border-[#B886FF] p-6 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#B886FF]/15 text-[#B886FF] border border-[#B886FF]/35">
-                        {item.period}
-                      </span>
-                      <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-[#F5F5F5] group-hover:border-[#B886FF] group-hover:text-[#B886FF] transition-colors">
-                        {idx === 0 ? (
-                          <GraduationCap className="w-4 h-4" />
-                        ) : (
-                          <Award className="w-4 h-4" />
-                        )}
-                      </span>
-                    </div>
-
-                    <h4 className="mt-4 text-base font-semibold leading-snug text-[#F5F5F5]">
-                      {item.degree}
-                    </h4>
-
-                    <p className="mt-1.5 text-xs font-medium text-[#B886FF]">
-                      {item.institution} • {item.location}
-                    </p>
-
-                    <p className="mt-3 text-xs text-[#9CA3AF] leading-relaxed">
-                      {item.highlight}
-                    </p>
-
-                    <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
-                      {item.coursework.map((course) => (
-                        <span
-                          key={course}
-                          className="px-2.5 py-0.5 text-[11px] rounded-full border border-white/15 text-[#D1D5DB]"
-                        >
-                          {course}
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {EDUCATION_LIST.map((item, idx) => (
+                    <article
+                      key={item.id}
+                      className="group bg-[#171717] border border-white/12 hover:border-[#B886FF] p-6 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#B886FF]/15 text-[#B886FF] border border-[#B886FF]/35">
+                          {item.period}
                         </span>
-                      ))}
-                    </div>
-                  </article>
-                ))}
+                        <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-[#F5F5F5] group-hover:border-[#B886FF] group-hover:text-[#B886FF] transition-colors">
+                          {idx === 0 ? (
+                            <GraduationCap className="w-4 h-4" />
+                          ) : (
+                            <Award className="w-4 h-4" />
+                          )}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-4 text-base font-semibold leading-snug text-[#F5F5F5]">
+                        {item.degree}
+                      </h4>
+
+                      <p className="mt-1.5 text-xs font-medium text-[#B886FF]">
+                        {item.institution} • {item.location}
+                      </p>
+
+                      <p className="mt-3 text-xs text-[#9CA3AF] leading-relaxed">
+                        {item.highlight}
+                      </p>
+
+                      <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
+                        {item.coursework.map((course) => (
+                          <span
+                            key={course}
+                            className="px-2.5 py-0.5 text-[11px] rounded-full border border-white/15 text-[#D1D5DB]"
+                          >
+                            {course}
+                          </span>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {/* Certifications Bar from Resume */}
+                <div className="bg-[#171717] border border-white/12 p-5 flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                    Certifications
+                  </span>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {CERTIFICATIONS_LIST.map((cert) => (
+                      <span
+                        key={cert.id}
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121212] border border-white/15 text-xs text-[#F5F5F5]"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B886FF]" />
+                        <span>{cert.title}</span>
+                        <span className="text-[#9CA3AF]">— {cert.issuer}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
 

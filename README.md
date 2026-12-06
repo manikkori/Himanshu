@@ -3,7 +3,7 @@
 A contemporary dark editorial graphic designer portfolio built with **React + Vite + TypeScript + Tailwind CSS**, featuring **GSAP ScrollTrigger** scroll reveals, **Lenis** smooth scrolling, interactive **Three.js** orbital geometry, an auto-cycling **Hero Project Strip**, **13 real portfolio works**, and **Vercel + Web3Forms** deployment configuration.
 
 ## Sections
-- **Minimalist Header & Hero**: Wide extended display typography (`Michroma` + `Plus Jakarta Sans`), signature lavender pill CTA (`Let's Talk`), software badges (`Ps`, `Ai`, `Fg`, `Cv`), downloadable CV, and an interactive auto-cycling 3-poster showcase.
+- **Minimalist Header & Hero**: Wide extended display typography (`Michroma` + `Plus Jakarta Sans`), signature lavender pill CTA (`Let's Talk`), software badges (`Ps`, `Ai`, `Fg`, `Cv`), **View Resume** PDF viewer ([Himanshu-Kori-Resume.pdf](public/Himanshu-Kori-Resume.pdf)), and an interactive auto-cycling 3-poster showcase.
 - **Marquee Ticker**: Crisp `#`-separated infinite horizontal marquee.
 - **Our Work & 13-Project Gallery**: Asymmetric editorial spotlight (distinct works from the Hero) plus a filterable 13-project gallery (`Product & Tech`, `Food & Lifestyle`, `Travel & Fashion`) with a split-view Case Study lightbox.
 - **What I Offer (Bento Services)**: Capability tag cloud and dark hairline bento cards showcasing automotive, skincare, and fashion editorial designs.

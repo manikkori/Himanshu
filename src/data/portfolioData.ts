@@ -25,12 +25,12 @@ export interface SkillGroup {
 
 export interface ServiceItem {
   id: string;
+  index: string;
+  contactService: string;
   title: string;
   description: string;
   completedCount: string;
-  runningCount: string;
-  previewImage: string;
-  previewCaption: string;
+  deliverables: string[];
 }
 
 export interface ProjectItem {
@@ -177,37 +177,46 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-// Dedicated 3 artworks for Bento Services (all distinct from Hero showcase!)
 export const SERVICES_LIST: ServiceItem[] = [
   {
     id: 'commercial-posters',
-    title: 'Commercial Launches & Automotive Ads',
+    index: '01',
+    contactService: 'Commercial Poster',
+    title: 'Commercial Posters & Launch Key Visuals',
     description:
-      'High-impact launch key visuals, feature breakdowns, and multi-offer promo banners engineered for scroll-stopping clarity.',
+      'High-impact product launch visuals, tech spec breakdowns, and promotional banners crafted in Adobe Photoshop & Illustrator.',
     completedCount: '24 Projects Completed',
-    runningCount: '2 Active Projects',
-    previewImage: '/projects/mahindra-ev-ad.jpg',
-    previewCaption: 'Mahindra BE 6 & XEV 9e — Anniversary Ad',
+    deliverables: ['Product Key Visuals', 'Tech Spec Posters', 'Launch Banners'],
   },
   {
     id: 'photo-manipulation',
-    title: 'Product Styling & Botanical Packaging Ads',
+    index: '02',
+    contactService: 'Photo Manipulation',
+    title: 'Photo Manipulation & Brand Ads',
     description:
-      'Studio lighting composites, ingredient storytelling, and vibrant brand creatives tailored for D2C & skincare feeds.',
+      'Studio lighting composites, ingredient storytelling, and vibrant food, automotive, and skincare creatives built to stand out.',
     completedCount: '18 Projects Completed',
-    runningCount: '2 Active Projects',
-    previewImage: '/projects/alure-skincare-poster.jpg',
-    previewCaption: 'Alure Skincare — Organic Product Poster',
+    deliverables: ['Studio Composites', 'Food & QSR Ads', 'Color Grading'],
   },
   {
-    id: 'flyers-ui-kits',
-    title: 'Fashion Editorial, Flyers & Figma/Canva Kits',
+    id: 'flyers-editorial',
+    index: '03',
+    contactService: 'Travel / Print Flyer',
+    title: 'Travel Flyers, Fashion & Editorial Print',
     description:
-      'Lookbook sale flyers, travel itineraries, custom logos, and scalable Figma or Canva template systems for modern teams.',
+      'Multi-destination travel itineraries, apparel lookbook sale flyers, and crisp bilingual layouts ready for digital or print.',
     completedCount: '15 Projects Completed',
-    runningCount: '1 Active Project',
-    previewImage: '/projects/winter-fashion-sale.jpg',
-    previewCaption: 'Winter Collection — Editorial Sale Poster',
+    deliverables: ['Travel Flyers', 'Fashion Lookbooks', 'Print-Ready CMYK'],
+  },
+  {
+    id: 'figma-canva-kits',
+    index: '04',
+    contactService: 'Figma / Canva Kit',
+    title: 'Figma UI & Canva Brand Template Kits',
+    description:
+      'Modular social carousel systems, reusable Canva Pro brand templates, and clean responsive interface layouts in Figma.',
+    completedCount: '12 Projects Completed',
+    deliverables: ['Figma Systems', 'Canva Brand Kits', 'Social Carousels'],
   },
 ];
 

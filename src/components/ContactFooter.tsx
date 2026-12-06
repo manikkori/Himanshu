@@ -374,12 +374,11 @@ export function ContactFooter({
           </div>
         </div>
 
-        {/* Highlighted Giant Footer Wordmark */}
-        <div
-          aria-hidden="true"
-          className="text-footer-highlight font-extended text-[4rem] sm:text-[7.5rem] lg:text-[9.5rem] leading-none lowercase text-center mt-14 -mb-4"
-        >
-          himanshu
+        {/* Oversized Footer Wordmark — subtle at rest, highlighted on hover */}
+        <div className="text-center mt-14 -mb-4">
+          <span className="text-footer-highlight inline-block font-extended text-[4rem] sm:text-[7.5rem] lg:text-[9.5rem] leading-none lowercase">
+            himanshu
+          </span>
         </div>
       </div>
 

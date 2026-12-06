@@ -182,10 +182,10 @@ export function Hero({ onNavigate, onInspectProject }: HeroProps) {
               visuals
             </div>
 
-            {/* Interactive Strip: Active Spotlight Card + Next Peeking Cards */}
-            <div className="relative z-10 grid grid-cols-12 gap-3 sm:gap-4 sm:h-[410px]">
+            {/* Interactive Strip: Active Spotlight Card + 3-Item Right Selector Stack */}
+            <div className="relative z-10 grid grid-cols-12 gap-3 sm:gap-4 sm:h-[450px]">
               {/* Primary Active Poster Frame */}
-              <div className="col-span-12 sm:col-span-7 relative group h-[380px] sm:h-full min-h-0">
+              <div className="col-span-12 sm:col-span-7 relative group h-[390px] sm:h-full min-h-0">
                 <div
                   role="button"
                   tabIndex={0}
@@ -204,7 +204,7 @@ export function Hero({ onNavigate, onInspectProject }: HeroProps) {
                       key={slide.id}
                       src={slide.image}
                       alt={slide.title}
-                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-300 ease-out ${
+                      className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-300 ease-out ${
                         idx === activeIndex
                           ? 'opacity-100 scale-100'
                           : 'opacity-0 scale-[1.02] pointer-events-none'
@@ -238,35 +238,49 @@ export function Hero({ onNavigate, onInspectProject }: HeroProps) {
                 </div>
               </div>
 
-              {/* Right Column: Secondary Peeking Cards (2 tall balanced frames for 3-slide deck) */}
-              <div className="col-span-12 sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 sm:grid-rows-2 gap-3 h-36 sm:h-full min-h-0">
-                {slides
-                  .map((slide, idx) => ({ slide, idx }))
-                  .filter(({ idx }) => idx !== activeIndex)
-                  .slice(0, 2)
-                  .map(({ slide, idx }) => (
+              {/* Right Column: Original 3-Row Stack (without Hoodie) */}
+              <div className="col-span-12 sm:col-span-5 grid grid-cols-3 sm:grid-cols-1 sm:grid-rows-3 gap-2.5 h-28 sm:h-full min-h-0">
+                {slides.map((slide, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  return (
                     <button
                       key={slide.id}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Preview ${slide.shortTitle}`}
-                      className="group relative h-full min-h-0 overflow-hidden bg-[#171717] border border-white/10 hover:border-[#B886FF] transition-all cursor-pointer text-left"
+                      className={`group relative h-full min-h-0 overflow-hidden bg-[#171717] border transition-all cursor-pointer text-left ${
+                        isCurrent
+                          ? 'border-[#B886FF]'
+                          : 'border-white/10 hover:border-[#B886FF]/60'
+                      }`}
                     >
                       <img
                         src={slide.image}
                         alt={slide.shortTitle}
-                        className="w-full h-full object-cover opacity-55 group-hover:opacity-95 group-hover:scale-105 transition-all duration-500"
+                        className={`w-full h-full object-cover transition-all duration-500 ${
+                          isCurrent
+                            ? 'opacity-95 scale-[1.02]'
+                            : 'opacity-50 group-hover:opacity-90 group-hover:scale-105'
+                        }`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent p-2.5 flex items-end justify-between">
-                        <span className="text-[11px] font-medium text-[#F5F5F5] truncate">
-                          {slide.shortTitle}
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#F5F5F5] truncate">
+                          {isCurrent && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#B886FF] shrink-0" />
+                          )}
+                          <span className="truncate">{slide.shortTitle}</span>
                         </span>
-                        <span className="hidden sm:inline text-[10px] font-mono text-[#9CA3AF]">
+                        <span
+                          className={`hidden sm:inline text-[10px] font-mono ${
+                            isCurrent ? 'text-[#B886FF]' : 'text-[#9CA3AF]'
+                          }`}
+                        >
                           0{idx + 1}
                         </span>
                       </div>
                     </button>
-                  ))}
+                  );
+                })}
               </div>
             </div>
 

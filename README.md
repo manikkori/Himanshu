@@ -1,27 +1,22 @@
 # Himanshu — Graphic Designer Portfolio
 
-A contemporary graphic & visual designer portfolio built with **React + Vite + TypeScript + Tailwind CSS**, featuring **GSAP ScrollTrigger** animations, **Lenis** smooth scrolling, interactive **Three.js** accents, an auto-cycling **Hero Project Deck**, and **Vercel** deployment readiness.
+A contemporary dark editorial graphic designer portfolio built with **React + Vite + TypeScript + Tailwind CSS**, featuring **GSAP ScrollTrigger** scroll reveals, **Lenis** smooth scrolling, interactive **Three.js** orbital geometry, an auto-cycling **Hero Project Strip**, and **Vercel** deployment configuration.
 
-## Highlights
-- **Modern Floating Pill Navbar**: Live studio availability badge, scroll-spy active indicators, and quick Hire Me action.
-- **Interactive Hero Project Showcase**: Replaces static portrait imagery with an auto-cycling, cursor-tilted showcase of Himanshu's real commercial poster & photo manipulation works (click any slide to inspect its case study).
-- **Software & Skills Bento**: Dedicated showcase for **Adobe Photoshop (`Ps`)**, **Adobe Illustrator (`Ai`)**, **Figma (`Fg`)**, and **Canva Pro (`Cv`)**, alongside Education and Work Experience tabs.
-- **Services with GSAP Hover Previews**: Real project previews tracking pointer motion across capabilities.
-- **10 Real Portfolio Works**: Filterable showcase (`Product & Tech`, `Food & Lifestyle`, `Travel & Fashion`) with a split-view Case Study modal.
-- **Contact Form & Vercel Serverless Function**: Ready for `POST /api/contact` (`api/contact.ts`) with optional Resend or webhook forwarding.
+## Sections
+- **Minimalist Header & Hero**: Wide extended display typography (`Michroma` + `Plus Jakarta Sans`), signature lavender pill CTA (`Let's Talk`), software badges (`Ps`, `Ai`, `Fg`, `Cv`), downloadable CV, and an interactive auto-cycling showcase of Himanshu's real commercial artworks.
+- **Marquee Ticker**: Crisp `#`-separated infinite horizontal marquee.
+- **Our Work & 10-Project Gallery**: Asymmetric editorial spotlight plus a filterable 10-project showcase (`Product & Tech`, `Food & Lifestyle`, `Travel & Fashion`) with a split-view Case Study lightbox.
+- **What I Offer (Bento Services)**: Capability tag cloud and dark hairline bento cards linking directly to the project brief form.
+- **About, Software Stack & Education**: Dedicated cards for Adobe Photoshop, Illustrator, Figma, and Canva Pro alongside interactive Education, Craft & Skills, and Work Experience tabs.
+- **Contact & Footer**: Seamless Experience CTA centerpiece, copyable direct email, validated contact form wired to `/api/contact`, watermark footer, and copyright bar.
 
-## Local Development
+## Local Development & Production Build
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build
-```bash
 npm run build
 npm run preview
 ```
 
 ## Vercel Deployment
-1. Push to GitHub and import in [vercel.com/new](https://vercel.com/new), or run `vercel` from the CLI (`vercel.json` handles build output `dist/`, immutable asset caching, and SPA rewrites while keeping `/api/*` active).
-2. Configure optional environment variables in **Vercel Project Settings -> Environment Variables** (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_WEBHOOK_URL`, or `VITE_CONTACT_ENDPOINT`).
+Preconfigured with [vercel.json](vercel.json), [vite.config.ts](vite.config.ts), and [api/contact.ts](api/contact.ts). Push to GitHub and import into Vercel, or run `vercel` from the CLI. Optional environment variables for email/webhook delivery are documented in [.env.example](.env.example).

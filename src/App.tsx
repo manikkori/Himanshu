@@ -14,7 +14,7 @@ import type { ProjectItem } from './data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SECTION_IDS = ['home', 'about', 'education', 'services', 'projects', 'contact'];
+const SECTION_IDS = ['home', 'projects', 'services', 'about', 'education', 'contact'];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -61,11 +61,11 @@ export default function App() {
         });
 
         gsap.from('.hero-portrait', {
-          y: 28,
-          scale: 0.97,
+          y: 26,
+          scale: 0.98,
           opacity: 0,
           duration: 0.85,
-          delay: 0.15,
+          delay: 0.14,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         });
@@ -73,9 +73,9 @@ export default function App() {
         const revealEls = gsap.utils.toArray<HTMLElement>('.reveal-up');
         revealEls.forEach((el) => {
           gsap.from(el, {
-            y: 26,
+            y: 28,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.68,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -120,7 +120,7 @@ export default function App() {
     if (!el) return;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -78, duration: 1.05 });
+      lenisRef.current.scrollTo(el, { offset: -64, duration: 1.05 });
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -142,7 +142,7 @@ export default function App() {
   };
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-white text-[#0A0A0A]">
+    <div ref={rootRef} className="min-h-screen bg-[#121212] text-[#F5F5F5]">
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
       <main>
         <Hero
@@ -150,12 +150,12 @@ export default function App() {
           onInspectProject={setSelectedProject}
         />
         <MarqueeBanner />
-        <AboutEducation activeTab={aboutTab} onTabChange={setAboutTab} />
-        <Services />
         <Projects
           onInspectProject={setSelectedProject}
           onSelectServiceForContact={handleSelectServiceForContact}
         />
+        <Services onSelectServiceForContact={handleSelectServiceForContact} />
+        <AboutEducation activeTab={aboutTab} onTabChange={setAboutTab} />
       </main>
       <ContactFooter
         preselectedService={contactService}

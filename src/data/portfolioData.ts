@@ -23,15 +23,6 @@ export interface SkillGroup {
   items: { name: string; level: string }[];
 }
 
-export interface ExperienceItem {
-  id: string;
-  role: string;
-  company: string;
-  period: string;
-  summary: string;
-  impact: string;
-}
-
 export interface ServiceItem {
   id: string;
   title: string;
@@ -134,31 +125,34 @@ export const ABOUT_BIO =
 
 export const EDUCATION_LIST: EducationItem[] = [
   {
-    id: 'bdes',
-    degree: 'Bachelor of Design in Visual Communication',
-    institution: 'Institute of Design & Digital Media',
-    period: '2021 — 2025',
-    location: 'India',
-    highlight: 'Focused on Commercial Advertising, Print Design, and Digital Visual Systems',
-    coursework: ['Typography', 'Commercial Posters', 'Brand Identity', 'Print Production'],
+    id: 'bca',
+    degree: 'BCA — Bachelor of Computer Applications',
+    institution: 'JMS Group of Institutions',
+    period: 'Graduation',
+    location: 'Hapur, Uttar Pradesh',
+    highlight:
+      'Built strong foundations in software tools, digital media workflows, UI principles, and visual problem solving alongside hands-on graphic design practice.',
+    coursework: ['Computer Applications', 'Web & UI Design', 'Digital Graphics', 'Multimedia'],
   },
   {
-    id: 'adobe-cert',
-    degree: 'Advanced Specialization in Adobe Creative Suite & Photo Manipulation',
-    institution: 'Creative Studio Workshop & Certification',
-    period: '2024',
-    location: 'Studio Intensive',
-    highlight: 'Mastered multi-layer PSD compositing, product lighting, and vector illustration',
-    coursework: ['Adobe Photoshop', 'Adobe Illustrator', 'Color Grading', 'Key Visuals'],
+    id: 'class-12',
+    degree: 'Class XII (12th) — Intermediate',
+    institution: 'SSV Inter College',
+    period: 'Senior Secondary',
+    location: 'Hapur, Uttar Pradesh',
+    highlight:
+      'Completed senior secondary education while developing a keen eye for visual composition, layout balance, and creative design tools.',
+    coursework: ['Intermediate Studies', 'Visual Presentation', 'Analytical Thinking'],
   },
   {
-    id: 'ui-figma',
-    degree: 'Certificate in UI Systems, Figma & Canva Brand Kits',
-    institution: 'Modern Design Collective',
-    period: '2023',
-    location: 'Online Cohort',
-    highlight: 'Built modular social campaign templates, web hero systems, and interactive prototypes',
-    coursework: ['Figma Auto-Layout', 'Canva Brand Kits', 'Visual Hierarchy', 'Social Ads'],
+    id: 'class-10',
+    degree: 'Class X (10th) — High School',
+    institution: 'SSV Inter College',
+    period: 'Secondary School',
+    location: 'Hapur, Uttar Pradesh',
+    highlight:
+      'Completed foundational schooling with strong interest in sketching, visual arts, and digital creativity.',
+    coursework: ['High School Foundation', 'Fine Arts & Composition', 'Computer Basics'],
   },
 ];
 
@@ -180,36 +174,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'Editorial & Fashion Layouts', level: '90%' },
       { name: 'Print-Ready CMYK Prepress', level: '88%' },
     ],
-  },
-];
-
-export const EXPERIENCE_LIST: ExperienceItem[] = [
-  {
-    id: 'exp-1',
-    role: 'Freelance Graphic & Visual Designer',
-    company: 'Independent Portfolio Practice',
-    period: '2024 — Present',
-    summary:
-      'Delivering end-to-end commercial product posters, restaurant promos, travel flyers, and apparel social creatives using PSD, Ai, Figma, and Canva.',
-    impact: '25+ commercial posters, product campaigns & brand visuals shipped.',
-  },
-  {
-    id: 'exp-2',
-    role: 'Social & Campaign Visual Designer',
-    company: 'Digital Marketing & Creative Projects',
-    period: '2023 — 2024',
-    summary:
-      'Crafted high-engagement launch announcements, educational campaign banners, and multi-format Instagram/WhatsApp promotional assets.',
-    impact: 'Built reusable Figma & Canva template kits accelerating client turnarounds.',
-  },
-  {
-    id: 'exp-3',
-    role: 'Graphic Design Trainee',
-    company: 'Print & Brand Studio',
-    period: '2022 — 2023',
-    summary:
-      'Worked on multilingual typography (English & Devanagari), travel itineraries, logo redraws, and print layout preparation.',
-    impact: 'Honed fast, pixel-accurate composite workflows in Photoshop & Illustrator.',
   },
 ];
 
@@ -313,7 +277,6 @@ export const PROJECTS_LIST: ProjectItem[] = [
     tools: ['Adobe Photoshop', 'Figma'],
     palette: ['#0E3F1C', '#34C718', '#0D5E26', '#FFFFFF'],
     image: '/projects/oversized-hoodie-ad.jpg',
-    featuredInHero: true,
   },
   {
     id: 'gourmet-burger-ad',

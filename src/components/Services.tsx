@@ -1,159 +1,185 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { Layers, PenTool } from 'lucide-react';
-import { SERVICES_LIST, type ServiceItem } from '../data/portfolioData';
-import { SparkleIcon } from './ui/SparkleIcon';
+import { ArrowUpRight } from 'lucide-react';
+import { SERVICES_LIST } from '../data/portfolioData';
+
+interface ServicesProps {
+  onSelectServiceForContact: (serviceLabel: string) => void;
+}
+
+const CAPABILITY_TAGS = [
+  'Adobe Photoshop',
+  'Adobe Illustrator',
+  'Figma',
+  'Canva Pro',
+  'Launch Posters',
+  'Photo Manipulation',
+  'Food & Drink Ads',
+  'Travel Flyers',
+  'Brand Identity',
+  'Social Media Kits',
+  'Typography',
+  'Print Prepress',
+];
 
 /**
- * Bordered capability rows with active mint icon badge and GSAP floating vertical poster preview.
+ * Dark asymmetric Bento Services section directly inspired by Dribbble "What We Offer".
  */
-export function Services() {
-  const [activeId, setActiveId] = useState<string>(SERVICES_LIST[0].id);
-  const [isHovering, setIsHovering] = useState(false);
+export function Services({ onSelectServiceForContact }: ServicesProps) {
+  const s1 = SERVICES_LIST[0];
+  const s2 = SERVICES_LIST[1];
+  const s3 = SERVICES_LIST[2];
 
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const previewRef = useRef<HTMLDivElement | null>(null);
-  const quickX = useRef<((value: number) => void) | null>(null);
-  const quickY = useRef<((value: number) => void) | null>(null);
-
-  const activeService: ServiceItem =
-    SERVICES_LIST.find((s) => s.id === activeId) ?? SERVICES_LIST[0];
-
-  useEffect(() => {
-    const preview = previewRef.current;
-    if (!preview) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      quickX.current = gsap.quickTo(preview, 'x', {
-        duration: 0.35,
-        ease: 'power3.out',
-      });
-      quickY.current = gsap.quickTo(preview, 'y', {
-        duration: 0.35,
-        ease: 'power3.out',
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleRowMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const container = sectionRef.current;
-    if (!container || !quickX.current || !quickY.current) return;
-    const rect = container.getBoundingClientRect();
-    const minChannelX = Math.max(rect.width * 0.48, 560);
-    const maxChannelX = Math.max(minChannelX, rect.width - 470);
-    const pointerX = e.clientX - rect.left - 96;
-    const targetX = Math.min(Math.max(pointerX, minChannelX), maxChannelX);
-    const targetY = e.clientY - rect.top - 120;
-    quickX.current(targetX);
-    quickY.current(targetY);
-  };
-
-  const renderServiceIcon = (index: number) => {
-    if (index === 0) return <SparkleIcon className="w-5 h-5" />;
-    if (index === 1) return <Layers className="w-5 h-5" strokeWidth={2} />;
-    return <PenTool className="w-5 h-5" strokeWidth={2} />;
+  const handleServiceClick = (index: number) => {
+    const map = ['Commercial Poster', 'Photo Manipulation', 'Travel / Print Flyer'];
+    onSelectServiceForContact(map[index] ?? 'Commercial Poster');
   };
 
   return (
     <section
       id="services"
-      ref={sectionRef}
-      onMouseMove={handleRowMouseMove}
-      onMouseLeave={() => setIsHovering(false)}
-      className="relative bg-white py-14 md:py-22"
+      className="relative overflow-hidden bg-[#121212] py-16 md:py-24 border-b border-white/[0.06]"
     >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-8">
-        <div className="border-t border-b border-neutral-800/80 divide-y divide-neutral-800/80">
-          {SERVICES_LIST.map((service, index) => {
-            const isSelected = activeId === service.id;
+        {/* Header Row matching "What We Offer" + Lavender Pill */}
+        <div className="reveal-up flex flex-wrap items-end justify-between gap-6">
+          <h2 className="font-extended text-2xl sm:text-4xl text-[#F5F5F5] leading-tight">
+            What I
+            <br />
+            Offer
+          </h2>
+          <button
+            type="button"
+            onClick={() => handleServiceClick(0)}
+            className="lavender-pill inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <span>Get in Touch</span>
+          </button>
+        </div>
 
-            return (
-              <div
-                key={service.id}
-                onMouseEnter={() => {
-                  setActiveId(service.id);
-                  setIsHovering(true);
-                }}
-                onFocus={() => setActiveId(service.id)}
-                onClick={() => setActiveId(service.id)}
-                tabIndex={0}
-                className="reveal-up group relative py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer outline-none transition-colors duration-200 hover:bg-neutral-50/80 px-2 sm:px-3"
-              >
-                {/* Left: Icon Badge + Title + Description */}
-                <div className="flex items-start gap-4 sm:gap-5 max-w-[510px]">
-                  <span
-                    className={`mt-0.5 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border transition-all duration-300 ${
-                      isSelected
-                        ? 'bg-[#00E08A] text-white border-[#00C474] shadow-[0_8px_22px_rgba(0,224,138,0.3)]'
-                        : 'bg-[#F4F4F5] text-[#0A0A0A] border-neutral-200 group-hover:bg-[#00E08A]/15'
-                    }`}
-                  >
-                    {renderServiceIcon(index)}
-                  </span>
+        {/* Bento Grid */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left Column: Outlined Pill Cloud + Intro Card */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-6">
+            <div className="reveal-up flex flex-wrap gap-2">
+              {CAPABILITY_TAGS.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3.5 py-1 rounded-full border border-white/25 text-xs text-[#D1D5DB] hover:border-[#B886FF] hover:text-[#B886FF] transition-colors"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
 
-                  <div>
-                    <h3 className="text-xl sm:text-[1.4rem] font-bold tracking-tight text-[#0A0A0A]">
-                      {service.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#6B7280] leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Right: Completed & Active Counts */}
-                <div className="flex items-center gap-8 sm:gap-12 lg:gap-16 text-xs sm:text-sm font-medium text-[#0A0A0A] pl-16 md:pl-0">
-                  <span className="whitespace-nowrap">{service.completedCount}</span>
-                  <span className="whitespace-nowrap text-[#6B7280] group-hover:text-[#0A0A0A] transition-colors">
-                    {service.runningCount}
-                  </span>
-                </div>
-
-                {/* Mobile/Tablet Active Preview */}
-                {isSelected && (
-                  <div className="lg:hidden mt-2 pl-16">
-                    <div className="w-full max-w-[240px] aspect-[4/5] overflow-hidden rounded-xl border border-black/10 bg-neutral-100 shadow-md">
-                      <img
-                        src={service.previewImage}
-                        alt={service.previewCaption}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                )}
+            <div className="reveal-up relative bg-[#171717] border border-white/12 p-6 flex flex-col justify-between min-h-[220px]">
+              <div className="flex items-center justify-between">
+                <span className="text-base font-semibold text-[#F5F5F5]">
+                  Tailored Visual Systems
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#B886FF]" />
               </div>
-            );
-          })}
-        </div>
-      </div>
+              <p className="mt-8 text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+                From layered Photoshop composites to scalable Figma &amp; Canva
+                kits, every deliverable is crafted for fast commercial impact.
+              </p>
+            </div>
+          </div>
 
-      {/* Desktop GSAP Floating Hover Preview Card */}
-      <div
-        ref={previewRef}
-        aria-hidden="true"
-        className={`hidden lg:block pointer-events-none absolute top-0 left-0 z-30 w-48 rounded-xl overflow-hidden bg-white border border-black/15 shadow-2xl transition-opacity duration-200 ${
-          isHovering ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
-        }`}
-      >
-        <div className="aspect-[4/5] w-full overflow-hidden bg-neutral-100">
-          <img
-            src={activeService.previewImage}
-            alt={activeService.previewCaption}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="px-3 py-2 bg-white border-t border-black/10 flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-[#0A0A0A] truncate">
-            {activeService.previewCaption}
-          </span>
-          <span className="h-2 w-2 rounded-full bg-[#00E08A] shrink-0" />
+          {/* Middle Tall Card: Service 1 */}
+          <div className="lg:col-span-4 reveal-up">
+            <button
+              type="button"
+              onClick={() => handleServiceClick(0)}
+              className="group w-full h-full bg-[#171717] border border-white/12 hover:border-[#B886FF] p-5 text-left flex flex-col justify-between transition-colors cursor-pointer"
+            >
+              <div className="flex items-center justify-between gap-2 pb-4">
+                <span className="text-sm sm:text-base font-medium text-[#F5F5F5] group-hover:text-[#B886FF] transition-colors">
+                  {s1.title}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#B886FF] shrink-0" />
+              </div>
+
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#121212] border border-white/10">
+                <img
+                  src={s1.previewImage}
+                  alt={s1.previewCaption}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="pt-4 flex items-center justify-between text-xs text-[#9CA3AF]">
+                <span>{s1.completedCount}</span>
+                <span className="text-[#B886FF]">{s1.runningCount}</span>
+              </div>
+            </button>
+          </div>
+
+          {/* Right Stacked Column: Service 2 + Starbursts + Service 3 */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-5">
+            {/* Top Stacked Card: Service 2 */}
+            <button
+              type="button"
+              onClick={() => handleServiceClick(1)}
+              className="reveal-up group w-full bg-[#171717] border border-white/12 hover:border-[#B886FF] p-5 text-left transition-colors cursor-pointer"
+            >
+              <div className="aspect-[16/10] w-full overflow-hidden bg-[#121212] border border-white/10">
+                <img
+                  src={s2.previewImage}
+                  alt={s2.previewCaption}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="pt-4 flex items-center justify-between gap-2">
+                <span className="text-sm sm:text-base font-medium text-[#F5F5F5] group-hover:text-[#B886FF] transition-colors">
+                  {s2.title}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#B886FF] shrink-0" />
+              </div>
+              <p className="mt-1.5 text-xs text-[#9CA3AF] line-clamp-2">
+                {s2.description}
+              </p>
+            </button>
+
+            {/* Decorative Starburst Motif Row matching Dribbble ref_part_3 */}
+            <div
+              aria-hidden="true"
+              className="reveal-up flex items-center justify-around py-1 text-white/20"
+            >
+              {[0, 1, 2, 3].map((i) => (
+                <svg key={i} viewBox="0 0 36 36" fill="none" className="w-8 h-8">
+                  <path
+                    d="M18 2V34M2 18H34M6.5 6.5L29.5 29.5M29.5 6.5L6.5 29.5"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                  />
+                </svg>
+              ))}
+            </div>
+
+            {/* Bottom Stacked Card: Service 3 */}
+            <button
+              type="button"
+              onClick={() => handleServiceClick(2)}
+              className="reveal-up group w-full bg-[#171717] border border-white/12 hover:border-[#B886FF] p-5 text-left transition-colors cursor-pointer"
+            >
+              <div className="flex items-center justify-between gap-2 pb-3">
+                <span className="text-sm sm:text-base font-medium text-[#F5F5F5] group-hover:text-[#B886FF] transition-colors">
+                  {s3.title}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#B886FF] shrink-0" />
+              </div>
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#121212] border border-white/10">
+                <img
+                  src={s3.previewImage}
+                  alt={s3.previewCaption}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="pt-3 flex items-center justify-between text-xs text-[#9CA3AF]">
+                <span>{s3.completedCount}</span>
+                <span className="text-[#B886FF]">{s3.runningCount}</span>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </section>

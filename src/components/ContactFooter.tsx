@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Check, Copy, Mail, MapPin, Send } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
-import { FigmaBadge } from './ui/FigmaBadge';
-import { OffsetButton } from './ui/OffsetButton';
-import { ThreeHeroAccent } from './ThreeHeroAccent';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Globe,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+} from 'lucide-react';
+import { PROFILE, PROJECTS_LIST } from '../data/portfolioData';
 
 interface ContactFooterProps {
   preselectedService?: string;
@@ -53,7 +59,7 @@ export function ContactFooter({
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
       setStatus('error');
-      setFeedback('Please complete your name, email address, and project message.');
+      setFeedback('Please enter your name, email address, and project brief.');
       return;
     }
 
@@ -82,7 +88,7 @@ export function ContactFooter({
         setStatus('success');
         setFeedback(
           data.message ||
-            'Thanks! Your inquiry has been sent. Himanshu will reply within 24 hours.'
+            'Message sent! Himanshu will get back to you within 24 hours.'
         );
         setName('');
         setEmail('');
@@ -90,11 +96,10 @@ export function ContactFooter({
         return;
       }
 
-      // On local static `vite` dev/preview without Vercel serverless runtime, `/api/contact` returns 404.
       if (response.status === 404 && endpoint === '/api/contact') {
         setStatus('success');
         setFeedback(
-          `Message validated! In local static preview /api/contact is inactive, whereas on Vercel it invokes api/contact.ts. Email directly: ${PROFILE.email}`
+          `Message validated! In local static preview /api/contact is inactive, whereas on Vercel it invokes api/contact.ts. Direct email: ${PROFILE.email}`
         );
         setName('');
         setEmail('');
@@ -110,93 +115,151 @@ export function ContactFooter({
     } catch {
       setStatus('error');
       setFeedback(
-        `Network error sending form. You can also write directly to ${PROFILE.email}.`
+        `Network error sending form. Write directly to ${PROFILE.email}.`
       );
     }
   };
 
   return (
-    <footer id="contact" className="bg-white">
-      {/* Dark High-Contrast CTA + Contact Form Banner matching reference */}
-      <div className="relative overflow-hidden bg-[#0A0A0A] text-white py-16 md:py-24">
-        <ThreeHeroAccent variant="dark" className="opacity-65" />
+    <footer className="relative overflow-hidden bg-[#121212] text-[#F5F5F5]">
+      {/* Visual CTA Centerpiece matching Dribbble "Seamless Experience" */}
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-8 pt-16 md:pt-24">
+        <div className="reveal-up relative overflow-hidden border border-white/12 bg-[#171717] py-14 sm:py-20 px-6 text-center">
+          {/* Subtle Tinted Strip of Real Works behind Typography */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 grid grid-cols-4 gap-2 opacity-20 pointer-events-none"
+          >
+            {PROJECTS_LIST.slice(0, 4).map((p) => (
+              <img
+                key={p.id}
+                src={p.image}
+                alt=""
+                className="w-full h-full object-cover"
+              />
+            ))}
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#121212]/70 via-[#121212]/60 to-[#121212]/85 pointer-events-none"
+          />
 
-        <div className="relative z-10 max-w-[1220px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column — Headline + Figma Handle Badge + Hanging Green Pill */}
-          <div className="lg:col-span-5 space-y-7 reveal-up">
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-              Have an
+          <div className="relative z-10 max-w-[780px] mx-auto space-y-6">
+            <h2 className="font-extended text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] text-[#F5F5F5]">
+              Seamless
               <br />
-              Exciting Idea?
+              Experience
+            </h2>
+            <div>
+              <a
+                href="#contact-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('#contact');
+                }}
+                className="lavender-pill inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold"
+              >
+                <span>Get in Touch</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Contact Split & Validated Form matching Dribbble ref_part_5 */}
+      <div
+        id="contact"
+        className="relative max-w-[1220px] mx-auto px-5 sm:px-8 pt-16 pb-16 md:pt-24 md:pb-20"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
+          {/* Left Statement + Contact Details + Socials */}
+          <div className="lg:col-span-5 space-y-7 reveal-up">
+            <h2 className="font-extended text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.22] text-[#F5F5F5]">
+              Let&apos;s create something unforgettable together.
             </h2>
 
-            <p className="text-sm sm:text-[15px] text-neutral-400 leading-relaxed max-w-[400px]">
-              Let&apos;s collaborate on distinctive brand identities, tactile
-              packaging, or bold editorial visuals tailored for your audience.
+            <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed max-w-[380px]">
+              Need scroll-stopping product posters, food promos, social media
+              visuals, or Figma/Canva templates? Send a brief below.
             </p>
 
-            {/* Signature Figma-boxed Contact Handle + Connected Green Tag */}
-            <div className="pt-2 flex flex-col items-start">
+            {/* Copyable Email + Location */}
+            <div className="space-y-3 pt-2">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="group cursor-pointer text-left"
-                aria-label="Copy Himanshu's email address"
+                className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#171717] border border-white/15 hover:border-[#B886FF] text-xs sm:text-sm text-[#F5F5F5] transition-colors cursor-pointer"
               >
-                <FigmaBadge variant="dark" className="pr-3">
-                  <Mail className="w-3.5 h-3.5 text-[#00E08A]" />
-                  <span>{PROFILE.handleBadge}</span>
-                  <span className="ml-1 inline-flex items-center text-[11px] text-[#00E08A]">
-                    {copied ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 mr-0.5" /> Copied
-                      </>
-                    ) : (
-                      <Copy className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100" />
-                    )}
-                  </span>
-                </FigmaBadge>
+                <Mail className="w-4 h-4 text-[#B886FF]" />
+                <span>{PROFILE.email}</span>
+                <span className="text-[11px] text-[#B886FF] ml-1 inline-flex items-center">
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 mr-0.5" /> Copied
+                    </>
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100" />
+                  )}
+                </span>
               </button>
 
-              {/* Thin green L-connector matching reference bottom-right */}
-              <div className="relative ml-8 flex items-start">
-                <span
-                  aria-hidden="true"
-                  className="block w-10 h-5 border-l border-b border-[#00E08A]"
-                />
-                <span className="mt-2 -ml-1 inline-flex items-center px-3 py-1 rounded-full bg-[#00E08A] text-[#0A0A0A] text-[11px] font-bold tracking-tight">
-                  {PROFILE.availabilityBadge}
-                </span>
+              <div className="flex items-center gap-2 text-xs text-[#9CA3AF] pl-1">
+                <MapPin className="w-3.5 h-3.5 text-[#B886FF]" />
+                <span>{PROFILE.location} • {PROFILE.availabilityBadge}</span>
               </div>
             </div>
 
-            <div className="pt-2 flex items-center gap-2 text-xs sm:text-sm text-neutral-400">
-              <MapPin className="w-4 h-4 text-[#00E08A]" />
-              <span>{PROFILE.location} • Available Worldwide</span>
+            {/* Social Row */}
+            <div className="flex items-center gap-3 pt-2">
+              {[
+                { label: 'Projects', href: '#projects', icon: Globe, internal: true },
+                { label: 'Instagram', href: 'https://instagram.com', icon: Instagram, internal: false },
+                { label: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin, internal: false },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.internal ? undefined : '_blank'}
+                    rel={item.internal ? undefined : 'noreferrer'}
+                    aria-label={item.label}
+                    onClick={
+                      item.internal
+                        ? (e) => {
+                            e.preventDefault();
+                            onNavigate(item.href);
+                          }
+                        : undefined
+                    }
+                    className="w-9 h-9 rounded-full border border-white/15 bg-[#171717] flex items-center justify-center text-[#D1D5DB] hover:border-[#B886FF] hover:text-[#B886FF] transition-colors"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column — Validated Contact Form */}
-          <div className="lg:col-span-7 reveal-up">
+          {/* Right Validated Contact Form */}
+          <div className="lg:col-span-7 reveal-up" id="contact-form">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-[#121212] border border-white/15 rounded-2xl p-6 sm:p-8 shadow-[6px_6px_0_#00E08A]"
+              className="bg-[#171717] border border-white/12 p-6 sm:p-8"
             >
               <div className="flex items-center justify-between gap-4 mb-6">
-                <h3 className="text-lg sm:text-xl font-bold text-white">
-                  Send a Project Brief
+                <h3 className="text-base sm:text-lg font-semibold text-[#F5F5F5]">
+                  Project Brief
                 </h3>
-                <span className="text-xs font-medium text-[#00E08A]">
-                  Reply &lt; 24h
-                </span>
+                <span className="text-xs text-[#B886FF]">Reply within 24h</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2"
+                    className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2"
                   >
                     Your Name
                   </label>
@@ -208,14 +271,14 @@ export function ContactFooter({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Aarav Sharma"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#00E08A] transition-colors"
+                    className="w-full bg-[#121212] border border-white/15 px-4 py-3 text-sm text-[#F5F5F5] placeholder:text-neutral-600 focus:outline-none focus:border-[#B886FF] transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2"
+                    className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2"
                   >
                     Email Address
                   </label>
@@ -227,14 +290,13 @@ export function ContactFooter({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#00E08A] transition-colors"
+                    className="w-full bg-[#121212] border border-white/15 px-4 py-3 text-sm text-[#F5F5F5] placeholder:text-neutral-600 focus:outline-none focus:border-[#B886FF] transition-colors"
                   />
                 </div>
               </div>
 
-              {/* Project Service Chips */}
               <div className="mt-5">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2.5">
+                <span className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2.5">
                   Project Type
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -245,10 +307,10 @@ export function ContactFooter({
                         key={option}
                         type="button"
                         onClick={() => setService(option)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs border transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-[#00E08A] text-[#0A0A0A] border-[#00E08A] font-semibold'
-                            : 'bg-[#0A0A0A] text-neutral-300 border-white/15 hover:border-white/40'
+                            ? 'bg-[#B886FF] text-[#111111] border-[#B886FF] font-semibold'
+                            : 'bg-[#121212] text-[#D1D5DB] border-white/15 hover:border-white/40'
                         }`}
                       >
                         {option}
@@ -258,11 +320,10 @@ export function ContactFooter({
                 </div>
               </div>
 
-              {/* Message */}
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-2"
+                  className="block text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2"
                 >
                   Tell me about your project
                 </label>
@@ -273,18 +334,17 @@ export function ContactFooter({
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Timeline, deliverables, and goals..."
-                  className="w-full bg-[#0A0A0A] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-[#00E08A] transition-colors resize-none"
+                  placeholder="Share deliverables, references, and timeline..."
+                  className="w-full bg-[#121212] border border-white/15 px-4 py-3 text-sm text-[#F5F5F5] placeholder:text-neutral-600 focus:outline-none focus:border-[#B886FF] transition-colors resize-none"
                 />
               </div>
 
-              {/* Feedback Banner */}
               {status !== 'idle' && feedback && (
                 <div
                   role="status"
                   className={`mt-4 px-4 py-3 text-xs sm:text-sm border ${
                     status === 'success'
-                      ? 'bg-[#00E08A]/10 border-[#00E08A] text-[#00E08A]'
+                      ? 'bg-[#B886FF]/10 border-[#B886FF] text-[#E9D5FF]'
                       : status === 'error'
                       ? 'bg-red-500/10 border-red-400 text-red-300'
                       : 'bg-white/5 border-white/15 text-neutral-300'
@@ -295,39 +355,44 @@ export function ContactFooter({
               )}
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <OffsetButton
+                <button
                   type="submit"
-                  variant="mint"
                   disabled={status === 'submitting'}
-                  showArrow={false}
+                  className="lavender-pill inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-60"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <Send className="w-4 h-4" />
-                    <span>
-                      {status === 'submitting' ? 'Sending...' : 'Send Message'}
-                    </span>
+                  <span>
+                    {status === 'submitting' ? 'Sending...' : 'Send Message'}
                   </span>
-                </OffsetButton>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
 
-                <span className="text-[11px] text-neutral-500">
-                  Powered by Vercel Serverless Functions
+                <span className="text-[11px] text-[#6B7280]">
+                  Vercel Serverless API Ready
                 </span>
               </div>
             </form>
           </div>
         </div>
+
+        {/* Highlighted Giant Footer Wordmark */}
+        <div
+          aria-hidden="true"
+          className="text-footer-highlight font-extended text-[4rem] sm:text-[7.5rem] lg:text-[9.5rem] leading-none lowercase text-center mt-14 -mb-4"
+        >
+          himanshu
+        </div>
       </div>
 
-      {/* Crisp White Bottom Copyright Bar matching reference */}
-      <div className="bg-white border-t border-black/10 py-6">
-        <div className="max-w-[1220px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6B7280]">
+      {/* Bottom Copyright Bar */}
+      <div className="border-t border-white/10 py-6 bg-[#101010]">
+        <div className="max-w-[1220px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
           <p>Copyright &copy; 2026 {PROFILE.fullName}. All Rights Reserved.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             {[
               { label: 'Home', href: '#home' },
-              { label: 'Education', href: '#education' },
-              { label: 'Services', href: '#services' },
               { label: 'Projects', href: '#projects' },
+              { label: 'Services', href: '#services' },
+              { label: 'Education', href: '#education' },
             ].map((link) => (
               <a
                 key={link.href}
@@ -336,7 +401,7 @@ export function ContactFooter({
                   e.preventDefault();
                   onNavigate(link.href);
                 }}
-                className="hover:text-[#0A0A0A] transition-colors"
+                className="hover:text-[#F5F5F5] transition-colors"
               >
                 {link.label}
               </a>

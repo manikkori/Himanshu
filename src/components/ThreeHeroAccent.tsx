@@ -2,18 +2,14 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 interface ThreeHeroAccentProps {
-  variant?: 'light' | 'dark';
   className?: string;
 }
 
 /**
- * Lightweight interactive Three.js floating geometric grid & mint-green particles.
- * Gracefully skips if WebGL is unavailable or reduced-motion is preferred.
+ * Lightweight interactive Three.js floating geometric rings & subtle lavender particles
+ * tailored for the dark #121212 studio theme.
  */
-export function ThreeHeroAccent({
-  variant = 'light',
-  className = '',
-}: ThreeHeroAccentProps) {
+export function ThreeHeroAccent({ className = '' }: ThreeHeroAccentProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -40,7 +36,7 @@ export function ThreeHeroAccent({
     const width = container.clientWidth || 800;
     const height = container.clientHeight || 600;
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.z = 8;
+    camera.position.z = 8.5;
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.setSize(width, height);
@@ -52,33 +48,45 @@ export function ThreeHeroAccent({
     const group = new THREE.Group();
     scene.add(group);
 
-    // Subtle geometric wireframe accent (icosahedron)
-    const wireGeom = new THREE.IcosahedronGeometry(variant === 'dark' ? 2.1 : 1.5, 1);
+    // Subtle geometric wireframe sphere motif matching Dribbble orbital rings
+    const wireGeom = new THREE.TorusGeometry(2.1, 0.015, 12, 72);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: variant === 'dark' ? 0x00e08a : 0xd1d5db,
-      wireframe: true,
+      color: 0xffffff,
       transparent: true,
-      opacity: variant === 'dark' ? 0.14 : 0.35,
+      opacity: 0.08,
     });
-    const wireMesh = new THREE.Mesh(wireGeom, wireMat);
-    wireMesh.position.set(variant === 'dark' ? 2.8 : 2.6, variant === 'dark' ? 0.4 : -0.4, -1.5);
-    group.add(wireMesh);
+    const ring1 = new THREE.Mesh(wireGeom, wireMat);
+    ring1.position.set(3.2, -0.3, -1.8);
+    ring1.rotation.x = 0.7;
+    group.add(ring1);
 
-    // Floating minimal particle field
-    const count = variant === 'dark' ? 70 : 42;
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.55, 0.012, 12, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xb886ff,
+        transparent: true,
+        opacity: 0.16,
+      })
+    );
+    ring2.position.set(3.2, -0.3, -1.8);
+    ring2.rotation.y = 0.9;
+    group.add(ring2);
+
+    // Subtle ambient particle dust
+    const count = 56;
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 14;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      positions[i * 3] = (Math.random() - 0.5) * 15;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 4;
     }
     const ptsGeom = new THREE.BufferGeometry();
     ptsGeom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const ptsMat = new THREE.PointsMaterial({
-      color: 0x00e08a,
-      size: variant === 'dark' ? 0.065 : 0.055,
+      color: 0xb886ff,
+      size: 0.045,
       transparent: true,
-      opacity: variant === 'dark' ? 0.55 : 0.45,
+      opacity: 0.4,
     });
     const points = new THREE.Points(ptsGeom, ptsMat);
     group.add(points);
@@ -87,8 +95,8 @@ export function ThreeHeroAccent({
     let mouseY = 0;
 
     const handlePointerMove = (e: PointerEvent) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
     };
 
     const handleResize = () => {
@@ -106,9 +114,9 @@ export function ThreeHeroAccent({
     let rafId = 0;
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
-      wireMesh.rotation.x += 0.002;
-      wireMesh.rotation.y += 0.003;
-      points.rotation.y += 0.0008;
+      ring1.rotation.z += 0.0018;
+      ring2.rotation.x += 0.0022;
+      points.rotation.y += 0.0006;
 
       group.rotation.y += (mouseX * 0.35 - group.rotation.y) * 0.04;
       group.rotation.x += (-mouseY * 0.25 - group.rotation.x) * 0.04;
@@ -122,6 +130,8 @@ export function ThreeHeroAccent({
       window.removeEventListener('resize', handleResize);
       wireGeom.dispose();
       wireMat.dispose();
+      ring2.geometry.dispose();
+      (ring2.material as THREE.Material).dispose();
       ptsGeom.dispose();
       ptsMat.dispose();
       renderer?.dispose();
@@ -129,7 +139,7 @@ export function ThreeHeroAccent({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [variant]);
+  }, []);
 
   return (
     <div

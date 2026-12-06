@@ -16,6 +16,8 @@ interface ContactFooterProps {
   onNavigate: (href: string) => void;
 }
 
+const DEFAULT_WEB3FORMS_ACCESS_KEY = '49206a08-c17a-4d98-84aa-0c6f08757b2e';
+
 const SERVICE_OPTIONS = [
   'Commercial Poster',
   'Photo Manipulation',
@@ -67,7 +69,9 @@ export function ContactFooter({
     setStatus('submitting');
     setFeedback('');
 
-    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    const web3FormsKey =
+      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ||
+      DEFAULT_WEB3FORMS_ACCESS_KEY;
 
     if (web3FormsKey) {
       try {
@@ -430,7 +434,7 @@ export function ContactFooter({
                 </button>
 
                 <span className="text-[11px] text-[#6B7280]">
-                  Web3Forms &amp; Vercel Ready
+                  Powered by Web3Forms
                 </span>
               </div>
             </form>
